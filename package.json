@@ -1,0 +1,11 @@
+{
+  "name": "aiman-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aiman Bin Sufian — Senior Brand Executive & AI Builder editorial portfolio",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs"
+  }
+}
