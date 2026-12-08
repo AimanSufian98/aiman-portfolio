@@ -207,9 +207,10 @@ const mainSrc = fs.readFileSync(path.join(rootDir, "src/main.jsx"), "utf8");
 const appJs = compileBundle(contentSrc, mainSrc);
 fs.writeFileSync(path.join(assetsDir, "app.js"), appJs);
 
-// 5. Write root index.html (Brand 3D default) plus dedicated /brand/ and /digital/ entry routes
+// 5. Write root index.html (Brand 3D default), .nojekyll, plus dedicated /brand/ and /digital/ entry routes
 const indexHtml = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
 fs.writeFileSync(path.join(distDir, "index.html"), indexHtml);
+fs.writeFileSync(path.join(distDir, ".nojekyll"), "");
 
 for (const ed of ["brand", "digital"]) {
   const edDir = path.join(distDir, ed);

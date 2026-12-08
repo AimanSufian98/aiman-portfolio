@@ -1,6 +1,7 @@
 import {
   AI_WORKFLOW,
   BRAND_CHAPTERS,
+  BRAND_DNA_CARDS,
   CAMPAIGN_REEL,
   CAPABILITIES,
   CAREER_FLOWCHART,
@@ -439,8 +440,46 @@ function BrandChaptersSection({ is3d }) {
 
   return (
     <section id="brands" className="section wrap">
-      <SectionLabel>Brand arenas</SectionLabel>
-      <h2>Three arenas. One commercial engine.</h2>
+      <SectionLabel>Multi-brand portfolio</SectionLabel>
+      <h2>Five iconic brands. One commercial engine.</h2>
+      <p className="sectionIntro">
+        Combining commercial brand management and activation DNA across Power
+        Root (Oligo, XP Energy, Extra Power Root), Nestlé (MILO RTD), and
+        Samsung Malaysia. Click any brand card to jump into its chapter below.
+      </p>
+
+      <div className="brandDnaGrid" aria-label="Brand showcase cards">
+        {BRAND_DNA_CARDS.map((card) => (
+          <button
+            key={card.id}
+            type="button"
+            id={`dna-${card.id}`}
+            className={`dnaCard dna-${card.theme}${activeIndex === card.chapterIndex ? " isActive" : ""}`}
+            onClick={() => setActiveIndex(card.chapterIndex)}
+          >
+            <div className="dnaVisual">
+              {card.img ? (
+                <img
+                  src={card.img}
+                  alt={`${card.brand} campaign visual`}
+                  className={card.imgType === "pack" ? "isPack" : "isHero"}
+                />
+              ) : (
+                <div className="dnaEmblem">
+                  <strong>{card.brand}</strong>
+                  <span>{card.badge}</span>
+                </div>
+              )}
+            </div>
+            <div className="dnaBody">
+              <span className="dnaCompany">{card.company}</span>
+              <span className="dnaBrandName">{card.brand}</span>
+              <span className="dnaMetric">{card.headline}</span>
+              <span className="dnaDetail">{card.detail}</span>
+            </div>
+          </button>
+        ))}
+      </div>
 
       <div
         className="chapterTabs"

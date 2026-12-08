@@ -226,6 +226,62 @@ export const AI_WORKFLOW = {
   ],
 };
 
+export const BRAND_DNA_CARDS = [
+  {
+    id: "oligo",
+    brand: "OLIGO",
+    company: "Power Root",
+    chapterIndex: 0,
+    theme: "oligo",
+    headline: "+99% School Growth",
+    detail: "Merdeka 118 Sky Race · Absolut Bazaar Top Pack · Oligo 350g & Hazelnut",
+    img: "./work/oligo-350g-pack.jpg",
+    imgType: "pack",
+  },
+  {
+    id: "xp",
+    brand: "XP ENERGY",
+    company: "Power Root",
+    chapterIndex: 0,
+    theme: "xp",
+    headline: "In-Game & 12K Arena",
+    detail: "Honor of Kings In-Game · Redline Dead Hang · AI 3D Commercials",
+    img: "./work/xp-3d-commercial.jpg",
+    imgType: "hero",
+  },
+  {
+    id: "epr",
+    brand: "EXTRA POWER ROOT",
+    company: "Power Root",
+    chapterIndex: 0,
+    theme: "epr",
+    headline: "HOK Limited Edition",
+    detail: "EPR × HOK Cans · 8-Brand MITEC Bazaar (2.2M+ Reach) · 2027 CEO Plan",
+    img: "./work/epr-hok-cans.jpg",
+    imgType: "hero",
+  },
+  {
+    id: "milo",
+    brand: "MILO RTD",
+    company: "Nestlé Malaysia",
+    chapterIndex: 1,
+    theme: "milo",
+    headline: "Nationwide Activation",
+    detail: "MILO Boost Up Launch · Hari Raya 2024 POSM & Roadshows · School BD Training",
+    badge: "RTD",
+  },
+  {
+    id: "samsung",
+    brand: "GALAXY & S-CONNECT",
+    company: "Samsung Malaysia",
+    chapterIndex: 2,
+    theme: "samsung",
+    headline: "Flagship & Tech Rollout",
+    detail: "Galaxy Z Fold5 (Courts) · S-Connect UAT · 11.11 / 12.12 · 1st Place Solve for Tomorrow",
+    badge: "TECH",
+  },
+];
+
 export const BRAND_CHAPTERS = [
   {
     id: "power-root",
