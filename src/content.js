@@ -12,12 +12,13 @@ export const NAV_ITEMS = [
 ];
 
 export const HERO = {
-  eyebrow: "Brand builder · Commercial growth · AI systems",
+  eyebrow: "Commercial brand marketing · Growth · AI-enabled efficiency",
   firstName: "Aiman",
   lastName: "Bin Sufian",
-  roleLead: "Senior Brand Executive & AI Builder",
-  roleTail: " — Commercial Growth, Digital Products, Agentic Workflows",
-  tagline: "I own the brand plan. I build the tools that make it work.",
+  roleLead: "Commercially Driven Brand Marketer",
+  roleTail: " — Leveraging AI to Maximise Efficiency & Drive Growth",
+  tagline:
+    "I own the brand plan, commercial P&L and go-to-market—leveraging AI to maximise team efficiency and accelerate growth.",
   location: "Petaling Jaya, Malaysia",
   timezone: "UTC+8",
   portraitSrc: "./portrait.jpg",
@@ -66,8 +67,8 @@ export const ABOUT = {
   heading: "I learned to read a shelf before I learned to build a tool.",
   byline: "Aiman Bin Sufian",
   paragraphs: [
-    "At Samsung I planned flagship Galaxy sell-in by SKU and rolled out enterprise sales tech. At Nestlé I brought MILO Ready-to-Drink campaigns onto the shop floor nationwide. Today I lead brand plans, A&P budgets, NPD launches and AI adoption across Power Root’s Oligo, Extra Power Root and XP Energy—and build commercial AI visuals and workflows under Pantas Studio.",
-    "When the numbers move, I want the team to know what to do next. Sometimes that means shifting media from ATL production into creators and live cultural moments. Sometimes it means building the agent, spreadsheet, AI commercial pipeline or live app that gets the brand to market faster.",
+    "At Samsung I owned key-account sell-in by SKU and rolled out enterprise sales platforms. At Nestlé I executed MILO Ready-to-Drink campaigns on shop floors nationwide. Today I lead commercial brand plans, A&P budgets and NPD launches across Power Root’s Oligo, Extra Power Root and XP Energy—using AI workflows and creative production (including Pantas Studio) to cut waste and move faster.",
+    "Commercial numbers always come first. When the data shows where growth lives, I decide what changes—whether that means reallocating media from ATL production into creators and live cultural moments, or leveraging AI and lightweight tools to maximise team efficiency.",
   ],
 };
 
@@ -77,7 +78,7 @@ export const BRAND_CHAPTERS = [
     tabLabel: "Power Root · Oligo & XP",
     period: "Sep 2024 – Present",
     tone: "vermilion",
-    kicker: "Dual-brand portfolio + AI lead",
+    kicker: "Dual-brand portfolio · Commercial growth & AI efficiency",
     headline:
       "Growing a household malt icon and launching a high-velocity energy brand under one roof.",
     summary:
@@ -522,7 +523,7 @@ export const CONTACT = {
   eyebrow: "Contact",
   heading: "Let’s talk.",
   status:
-    "Open to Brand Manager, Digital Product & AI Strategy roles · Petaling Jaya / KL (UTC+8)",
+    "Open to Brand Manager, Commercial Growth & Digital Marketing roles · Petaling Jaya / KL (UTC+8)",
   email: EMAIL,
   linkedinUrl: LINKEDIN_URL,
 };

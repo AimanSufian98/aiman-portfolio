@@ -256,8 +256,8 @@ const standaloneHtml = `<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Aiman Bin Sufian — Brand &amp; AI Portfolio</title>
-    <meta name="description" content="Selected work in brand building, commercial growth, digital products and AI workflows by Aiman Bin Sufian." />
+    <title>Aiman Bin Sufian — Commercial Brand Marketer &amp; Growth Leader</title>
+    <meta name="description" content="Commercially experienced brand marketer driving growth across Power Root, Nestlé and Samsung—leveraging AI to maximise efficiency and commercial impact." />
     <link rel="icon" href="data:," />
     <style>${cssRaw}</style>
   </head>
