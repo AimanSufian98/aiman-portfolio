@@ -207,11 +207,21 @@ const mainSrc = fs.readFileSync(path.join(rootDir, "src/main.jsx"), "utf8");
 const appJs = compileBundle(contentSrc, mainSrc);
 fs.writeFileSync(path.join(assetsDir, "app.js"), appJs);
 
-// 5. Copy index.html
+// 5. Write root index.html (Brand 3D default) plus dedicated /brand/ and /digital/ entry routes
 const indexHtml = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
 fs.writeFileSync(path.join(distDir, "index.html"), indexHtml);
 
-// 6. Also build a self-contained single-file standalone preview HTML
+for (const ed of ["brand", "digital"]) {
+  const edDir = path.join(distDir, ed);
+  fs.mkdirSync(edDir, { recursive: true });
+  const edHtml = indexHtml.replace(
+    "<head>",
+    `<head>\n    <base href="../" />\n    <script>window.__INITIAL_EDITION__="${ed}";</script>`
+  );
+  fs.writeFileSync(path.join(edDir, "index.html"), edHtml);
+}
+
+// 6. Build self-contained standalone HTML files for BOTH editions
 const toDataUri = (filePath, mime) => {
   const b64 = fs.readFileSync(filePath).toString("base64");
   return `data:${mime};base64,${b64}`;
@@ -251,14 +261,16 @@ if (fs.existsSync(workDir)) {
 }
 
 const standaloneAppJs = compileBundle(standaloneContent, mainSrc);
-const standaloneHtml = `<!doctype html>
+function makeStandaloneHtml(edition, title) {
+  return `<!doctype html>
 <html lang="en" id="top">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Aiman Bin Sufian — Commercial Brand Marketer &amp; Growth Leader</title>
+    <title>${title}</title>
     <meta name="description" content="Commercially experienced brand marketer driving growth across Power Root, Nestlé and Samsung—leveraging AI to maximise efficiency and commercial impact." />
     <link rel="icon" href="data:," />
+    <script>window.__INITIAL_EDITION__="${edition}";</script>
     <style>${cssRaw}</style>
   </head>
   <body>
@@ -269,18 +281,41 @@ const standaloneHtml = `<!doctype html>
   </body>
 </html>
 `;
+}
+
+const brandStandalone = makeStandaloneHtml(
+  "brand",
+  "Aiman Bin Sufian — Brand Marketing Portfolio (3D Edition)"
+);
+const digitalStandalone = makeStandaloneHtml(
+  "digital",
+  "Aiman Bin Sufian — Commercial & AI Efficiency Portfolio (Motion Edition)"
+);
 
 fs.writeFileSync(
   path.join(distDir, "Aiman_Portfolio_Standalone.html"),
-  standaloneHtml
+  brandStandalone
+);
+fs.writeFileSync(
+  path.join(distDir, "Aiman_Portfolio_Brand_3D.html"),
+  brandStandalone
+);
+fs.writeFileSync(
+  path.join(distDir, "Aiman_Portfolio_Digital_Motion.html"),
+  digitalStandalone
 );
 
 console.log("Production build complete:");
-console.log("  dist/index.html:", Buffer.byteLength(indexHtml), "bytes");
+console.log("  dist/index.html + /brand/ + /digital/ ready");
 console.log("  dist/assets/app.js:", Buffer.byteLength(appJs), "bytes");
 console.log("  dist/assets/style.css:", Buffer.byteLength(cssRaw), "bytes");
 console.log(
-  "  dist/Aiman_Portfolio_Standalone.html:",
-  Buffer.byteLength(standaloneHtml),
+  "  dist/Aiman_Portfolio_Brand_3D.html:",
+  Buffer.byteLength(brandStandalone),
+  "bytes"
+);
+console.log(
+  "  dist/Aiman_Portfolio_Digital_Motion.html:",
+  Buffer.byteLength(digitalStandalone),
   "bytes"
 );

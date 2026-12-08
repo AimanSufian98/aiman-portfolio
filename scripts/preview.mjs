@@ -23,7 +23,11 @@ const MIME_TYPES = {
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || "/").split("?")[0];
   let relPath = decodeURIComponent(urlPath === "/" ? "/index.html" : urlPath);
-  const fullPath = path.resolve(distDir, "." + relPath);
+  if (relPath.endsWith("/")) relPath += "index.html";
+  let fullPath = path.resolve(distDir, "." + relPath);
+  if (fs.existsSync(fullPath) && fs.statSync(fullPath).isDirectory()) {
+    fullPath = path.join(fullPath, "index.html");
+  }
 
   if (!fullPath.startsWith(distDir)) {
     res.writeHead(403);

@@ -1,11 +1,13 @@
 import {
-  ABOUT,
+  AI_WORKFLOW,
   BRAND_CHAPTERS,
   CAMPAIGN_REEL,
   CAPABILITIES,
+  CAREER_FLOWCHART,
   CASES,
   CONTACT,
   CV_DOWNLOADS,
+  EDITIONS,
   EDUCATION,
   EXPERIENCE,
   HERO,
@@ -23,10 +25,10 @@ const ICON_PATHS = {
   download: "M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4",
   copy: "M8 8h12v13H8zM16 5V3H3v13h2",
   pin: "M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0ZM12 8a2 2 0 1 0 .01 0",
-  store: "M3 10h18l-2-6H5l-2 6Zm2 0v10h14V10M9 20v-6h5v6",
   book: "M3 5c4-1 7 0 9 2 3-2 6-3 9-2v13c-4-1-6 0-9 2-3-2-6-3-9-2V5Zm9 2v13",
   coin: "M12 3a9 9 0 1 0 .01 0M15.5 8.5c-5-3-9 2-4 3.5l1 .3c5 1.5 1 6-4 3.2M12 6v2m0 8v2",
   tools: "m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",
+  spark: "M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2Z",
 };
 
 function Icon({ name, size = 18 }) {
@@ -37,7 +39,7 @@ function Icon({ name, size = 18 }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="1.65"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -56,7 +58,48 @@ function SectionLabel({ children }) {
   );
 }
 
-function Header() {
+/* Interactive subtle 3D perspective tilt card for Brand 3D edition */
+function TiltCard({ className = "", enabled = true, children }) {
+  const ref = useRef(null);
+
+  function onMouseMove(e) {
+    if (!enabled || !ref.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = ref.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    ref.current.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-3px)`;
+  }
+
+  function onMouseLeave() {
+    if (!ref.current) return;
+    ref.current.style.transform = "";
+  }
+
+  return (
+    <div
+      ref={ref}
+      className={`card3d ${className}`}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
+    >
+      {children}
+    </div>
+  );
+}
+
+function getInitialEdition() {
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get("edition");
+  if (q === "digital" || q === "brand") return q;
+  if (window.__INITIAL_EDITION__ === "digital" || window.__INITIAL_EDITION__ === "brand") {
+    return window.__INITIAL_EDITION__;
+  }
+  if (window.location.pathname.includes("/digital")) return "digital";
+  return "brand";
+}
+
+function Header({ edition, onChangeEdition }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
   const headerRef = useRef(null);
@@ -78,9 +121,7 @@ function Header() {
       const current = NAV_ITEMS.map((name) =>
         document.getElementById(name.toLowerCase())
       )
-        .filter(
-          (el) => el && el.getBoundingClientRect().top <= window.innerHeight * 0.4
-        )
+        .filter((el) => el && el.getBoundingClientRect().top <= window.innerHeight * 0.4)
         .at(-1);
       setActiveId(current?.id || "");
     }
@@ -94,7 +135,6 @@ function Header() {
     document.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
-
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
@@ -109,8 +149,9 @@ function Header() {
         <span />
         <span />
         <span />
+        <span />
       </div>
-      <div className="wrap bar flex items-center justify-between">
+      <div className="wrap bar">
         <a
           href="#top"
           className="identity"
@@ -120,21 +161,10 @@ function Header() {
           <span className="mark" aria-hidden="true">
             as
           </span>
-          Aiman Bin Sufian
+          <span>
+            Aiman<span className="nameRest"> Bin Sufian</span>
+          </span>
         </a>
-
-        <button
-          ref={toggleRef}
-          type="button"
-          id="nav-toggle"
-          className="hamb"
-          aria-controls="navlinks"
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <Icon name={menuOpen ? "close" : "menu"} />
-        </button>
 
         <nav
           id="navlinks"
@@ -155,17 +185,54 @@ function Header() {
             );
           })}
         </nav>
+
+        <div className="headerRight">
+          <div className="editionSwitch" role="group" aria-label="Portfolio edition">
+            <button
+              type="button"
+              id="switch-brand"
+              aria-pressed={edition === "brand"}
+              onClick={() => onChangeEdition("brand")}
+            >
+              Brand 3D
+            </button>
+            <button
+              type="button"
+              id="switch-digital"
+              aria-pressed={edition === "digital"}
+              onClick={() => onChangeEdition("digital")}
+            >
+              Digital Motion
+            </button>
+          </div>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            id="nav-toggle"
+            className="hamb"
+            aria-controls="navlinks"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <Icon name={menuOpen ? "close" : "menu"} />
+          </button>
+        </div>
       </div>
     </header>
   );
 }
 
-function Hero({ onJumpToCv }) {
+function Hero({ edition, onJumpToCv }) {
+  const ed = EDITIONS[edition];
+  const is3d = edition === "brand";
+
   return (
     <div className="heroWrap">
       <section className="hero wrap">
         <div>
-          <SectionLabel>{HERO.eyebrow}</SectionLabel>
+          <SectionLabel>{ed.eyebrow}</SectionLabel>
           <h1>
             {HERO.firstName}
             <br />
@@ -173,13 +240,13 @@ function Hero({ onJumpToCv }) {
             <span>.</span>
           </h1>
           <p className="role">
-            {HERO.roleLead}
-            <span>{HERO.roleTail}</span>
+            {ed.roleLead}
+            <span>{ed.roleTail}</span>
           </p>
-          <p className="tagline">{HERO.tagline}</p>
+          <p className="tagline">{ed.tagline}</p>
           <div className="actions">
-            <a href="#work" id="cta-work" className="button primary">
-              See the work
+            <a href={ed.primaryCta.href} id="cta-primary" className="button primary">
+              {ed.primaryCta.label}
             </a>
             <a
               href="#cv"
@@ -202,7 +269,7 @@ function Hero({ onJumpToCv }) {
         </div>
 
         <figure className="heroPortrait">
-          <div className="photoFrame">
+          <TiltCard className="photoFrame" enabled={is3d}>
             <div className="photo">
               <img
                 src={HERO.portraitSrc}
@@ -213,9 +280,10 @@ function Hero({ onJumpToCv }) {
                 <i />
                 <i />
                 <i />
+                <i />
               </span>
             </div>
-          </div>
+          </TiltCard>
           <figcaption>
             <span>
               <Icon name="pin" size={14} />
@@ -226,41 +294,136 @@ function Hero({ onJumpToCv }) {
         </figure>
       </section>
 
-      <div className="wrap stats" aria-label="Key commercial and AI metrics">
+      <div className="wrap stats" aria-label="Key commercial and AI efficiency metrics">
         {KPIS.map((item) => (
-          <div key={item.value} className={`tone-${item.tone}`}>
+          <TiltCard
+            key={item.value}
+            className={`statCard tone-${item.tone}`}
+            enabled={is3d}
+          >
             <Icon name={item.icon} size={20} />
             <strong>{item.value}</strong>
             <b>{item.label}</b>
             <small>{item.sub}</small>
-          </div>
+          </TiltCard>
         ))}
       </div>
     </div>
   );
 }
 
-function AboutSection() {
+function CareerFlowchartSection() {
+  const [selectedIdx, setSelectedIdx] = useState(3); // Default to current Power Root stage
+  const current = CAREER_FLOWCHART.steps[selectedIdx];
+
   return (
-    <section id="about" className="wrap section about">
-      <div>
-        <SectionLabel>{ABOUT.eyebrow}</SectionLabel>
-        <h2>{ABOUT.heading}</h2>
-      </div>
-      <div className="aboutText">
-        <div className="byline">
-          <img src={HERO.avatarSrc} alt="" loading="lazy" />
-          {ABOUT.byline}
-        </div>
-        {ABOUT.paragraphs.map((text, idx) => (
-          <p key={idx}>{text}</p>
+    <section id="journey" className="wrap section">
+      <SectionLabel>{CAREER_FLOWCHART.eyebrow}</SectionLabel>
+      <h2>{CAREER_FLOWCHART.heading}</h2>
+      <p className="sectionIntro">{CAREER_FLOWCHART.intro}</p>
+
+      <div className="flowTrackLine" aria-hidden="true" />
+
+      <div
+        className="flowchartRail"
+        role="tablist"
+        aria-label="Career evolution flowchart"
+      >
+        {CAREER_FLOWCHART.steps.map((st, idx) => (
+          <button
+            key={st.id}
+            type="button"
+            role="tab"
+            id={`flow-node-${st.id}`}
+            aria-selected={selectedIdx === idx}
+            aria-controls={`flow-panel-${st.id}`}
+            className={`flowNodeBtn tone-${st.tone}`}
+            onClick={() => setSelectedIdx(idx)}
+          >
+            <span className="flowStepNum">
+              <span>STAGE {st.step}</span>
+              <span>{st.period}</span>
+            </span>
+            <strong>{st.org}</strong>
+            <span className="flowRole">{st.role}</span>
+          </button>
         ))}
+      </div>
+
+      <div
+        id={`flow-panel-${current.id}`}
+        role="tabpanel"
+        aria-labelledby={`flow-node-${current.id}`}
+        className={`flowDetailCard tone-${current.tone}`}
+      >
+        <div className="flowDetailLeft">
+          <div className="byline">
+            <img src={HERO.avatarSrc} alt="" />
+            <span>
+              {current.org} · {current.period}
+            </span>
+          </div>
+          <span className="chapterTag">{current.focus}</span>
+          <h3>{current.role}</h3>
+          <p>{current.summary}</p>
+        </div>
+        <div className="flowDetailRight">
+          <h4>Key highlights carried</h4>
+          <ul>
+            {current.highlights.map((pt) => (
+              <li key={pt}>{pt}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
 }
 
-function BrandChaptersSection() {
+function AiWorkflowSection({ is3d }) {
+  return (
+    <section id="workflow" className="section workflowSection">
+      <div className="wrap">
+        <SectionLabel>{AI_WORKFLOW.eyebrow}</SectionLabel>
+        <h2>{AI_WORKFLOW.heading}</h2>
+        <p className="sectionIntro">{AI_WORKFLOW.intro}</p>
+
+        <div className="pillarGrid">
+          {AI_WORKFLOW.pillars.map((p) => (
+            <TiltCard
+              key={p.kicker}
+              className={`pillarCard tone-${p.tone}`}
+              enabled={is3d}
+            >
+              <span className="pillarKicker">{p.kicker}</span>
+              <strong>{p.metric}</strong>
+              <p>{p.detail}</p>
+            </TiltCard>
+          ))}
+        </div>
+
+        <div className="wfPipeline" aria-label="Lean team AI efficiency pipeline">
+          {AI_WORKFLOW.stages.map((st) => (
+            <div key={st.step} className={`wfCard tone-${st.tone}`}>
+              <span className="wfOwner">
+                {st.step} · {st.owner}
+              </span>
+              <h3>{st.title}</h3>
+              <p>{st.detail}</p>
+              <div className="tags">
+                {st.tools.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BrandChaptersSection({ is3d }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const chapter = BRAND_CHAPTERS[activeIndex];
 
@@ -275,88 +438,90 @@ function BrandChaptersSection() {
   }
 
   return (
-    <section id="brands" className="section brandsSection">
-      <div className="wrap">
-        <SectionLabel>Brand arenas</SectionLabel>
-        <h2>Three arenas. One commercial engine.</h2>
+    <section id="brands" className="section wrap">
+      <SectionLabel>Brand arenas</SectionLabel>
+      <h2>Three arenas. One commercial engine.</h2>
 
-        <div
-          className="chapterTabs"
-          role="tablist"
-          aria-label="Brand experience chapters"
-        >
-          {BRAND_CHAPTERS.map((ch, idx) => (
-            <button
-              key={ch.id}
-              type="button"
-              role="tab"
-              id={`tab-${ch.id}`}
-              aria-selected={activeIndex === idx}
-              aria-controls={`panel-${ch.id}`}
-              className={`chapterTab tone-${ch.tone}`}
-              onClick={() => setActiveIndex(idx)}
-              onKeyDown={(e) => onTabKeyDown(e, idx)}
-            >
-              <i aria-hidden="true" />
-              {ch.tabLabel}
-            </button>
-          ))}
+      <div
+        className="chapterTabs"
+        role="tablist"
+        aria-label="Brand experience chapters"
+      >
+        {BRAND_CHAPTERS.map((ch, idx) => (
+          <button
+            key={ch.id}
+            type="button"
+            role="tab"
+            id={`tab-${ch.id}`}
+            aria-selected={activeIndex === idx}
+            aria-controls={`panel-${ch.id}`}
+            className={`chapterTab tone-${ch.tone}`}
+            onClick={() => setActiveIndex(idx)}
+            onKeyDown={(e) => onTabKeyDown(e, idx)}
+          >
+            <i aria-hidden="true" />
+            {ch.tabLabel}
+          </button>
+        ))}
+      </div>
+
+      <div
+        id={`panel-${chapter.id}`}
+        role="tabpanel"
+        aria-labelledby={`tab-${chapter.id}`}
+        className={`chapterStage card3d tone-${chapter.tone}`}
+      >
+        <div className="chapterHead">
+          <span className="chapterTag">{chapter.kicker}</span>
+          <span className="meta">{chapter.period}</span>
         </div>
+        <h3 className="chapterHeadline">{chapter.headline}</h3>
+        <p className="chapterSummary">{chapter.summary}</p>
 
-        <div
-          id={`panel-${chapter.id}`}
-          role="tabpanel"
-          aria-labelledby={`tab-${chapter.id}`}
-          className={`chapterStage tone-${chapter.tone}`}
-        >
-          <div className="chapterHead">
-            <span className="chapterTag">{chapter.kicker}</span>
-            <span className="meta">{chapter.period}</span>
-          </div>
-          <h3 className="chapterHeadline">{chapter.headline}</h3>
-          <p className="chapterSummary">{chapter.summary}</p>
-
-          {chapter.dualSplit ? (
-            <div className="dualGrid">
-              {chapter.dualSplit.map((side) => (
-                <div key={side.brand} className={`splitCard tone-${side.tone}`}>
-                  <div className="splitTop">
-                    <h4>{side.brand}</h4>
-                    <span className="splitMetric">{side.metric}</span>
-                  </div>
-                  <p className="splitRole">{side.role}</p>
-                  <ul>
-                    {side.highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+        {chapter.dualSplit ? (
+          <div className="dualGrid">
+            {chapter.dualSplit.map((side) => (
+              <TiltCard
+                key={side.brand}
+                className={`splitCard tone-${side.tone}`}
+                enabled={is3d}
+              >
+                <div className="splitTop">
+                  <h4>{side.brand}</h4>
+                  <span className="splitMetric">{side.metric}</span>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="brandCardGrid">
-              {chapter.cards.map((card) => (
-                <article key={card.title} className="brandCard">
-                  <small>{card.tag}</small>
-                  <h4>{card.title}</h4>
-                  <p>{card.detail}</p>
-                </article>
-              ))}
-            </div>
-          )}
-
-          <div className="chapterFooter">
-            {chapter.footerStrip.map((note) => (
-              <span key={note}>{note}</span>
+                <p className="splitRole">{side.role}</p>
+                <ul>
+                  {side.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </TiltCard>
             ))}
           </div>
+        ) : (
+          <div className="brandCardGrid">
+            {chapter.cards.map((card) => (
+              <TiltCard key={card.title} className="brandCard" enabled={is3d}>
+                <small>{card.tag}</small>
+                <h4>{card.title}</h4>
+                <p>{card.detail}</p>
+              </TiltCard>
+            ))}
+          </div>
+        )}
+
+        <div className="chapterFooter">
+          {chapter.footerStrip.map((note) => (
+            <span key={note}>{note}</span>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function CampaignReelSection() {
+function CampaignReelSection({ is3d }) {
   const [selected, setSelected] = useState(null);
 
   useEffect(() => {
@@ -370,19 +535,21 @@ function CampaignReelSection() {
 
   return (
     <section id="campaigns" className="section wrap">
-      <SectionLabel>Campaign proof &amp; AI creative</SectionLabel>
-      <h2>From AI 3D commercials to Merdeka 118 and arena floors.</h2>
-      <p className="reelSub">
-        Real brand execution across Power Root’s Oligo and XP Energy—spanning
-        in-house AI commercial direction, landmark tower-run takeovers, esports
-        communities and live fitness activations. Click any frame to inspect.
+      <SectionLabel>Campaign proof &amp; media return</SectionLabel>
+      <h2>From Absolut Bazaar and Merdeka 118 to Honor of Kings and in-house AI.</h2>
+      <p className="sectionIntro">
+        Real brand execution across Power Root’s Oligo, XP Energy and EPR—from
+        2.2M+ bazaar reach and national Sky Race press coverage to in-game
+        esports, fitness communities and self-built AI visual concepts. Click
+        any frame to inspect.
       </p>
 
       <div className="reelGrid">
         {CAMPAIGN_REEL.map((item) => (
-          <article
+          <TiltCard
             key={item.id}
-            className={`reelCard tone-${item.tone}${item.heroWide ? " heroWide" : ""}`}
+            className={`reelCard tone-${item.tone}`}
+            enabled={is3d}
           >
             <button
               type="button"
@@ -391,9 +558,7 @@ function CampaignReelSection() {
               aria-label={`View larger image: ${item.title}`}
               onClick={() => setSelected(item)}
             >
-              <div
-                className={`reelMedia${item.topFocus ? " topFocus" : ""}`}
-              >
+              <div className={`reelMedia${item.topFocus ? " topFocus" : ""}`}>
                 <img src={item.src} alt={item.alt} loading="lazy" />
               </div>
               <span className="reelZoomHint">Inspect ↗</span>
@@ -403,7 +568,7 @@ function CampaignReelSection() {
               <h3>{item.title}</h3>
               <p>{item.caption}</p>
             </div>
-          </article>
+          </TiltCard>
         ))}
       </div>
 
@@ -511,12 +676,8 @@ function WorkSection() {
 
   return (
     <section id="work" className="section wrap">
-      <div className="workHeaderRow">
-        <div>
-          <SectionLabel>Featured work</SectionLabel>
-          <h2>Systems &amp; launches built for real commercial pressure.</h2>
-        </div>
-      </div>
+      <SectionLabel>Featured case studies</SectionLabel>
+      <h2>Systems &amp; launches built for real commercial pressure.</h2>
 
       <div className="filterBar" role="group" aria-label="Filter case studies">
         {WORK_FILTERS.map((f) => (
@@ -562,7 +723,7 @@ function PullQuote() {
 function ExperienceSection() {
   return (
     <section className="section wrap" id="experience">
-      <SectionLabel>Experience</SectionLabel>
+      <SectionLabel>Experience &amp; stack</SectionLabel>
       <h2>Where the work happened.</h2>
       <div className="timeline">
         {EXPERIENCE.map((item) => (
@@ -594,16 +755,8 @@ function ExperienceSection() {
           </div>
         ))}
       </div>
-    </section>
-  );
-}
 
-function CapabilitiesSection() {
-  return (
-    <section className="section wrap" id="stack">
-      <SectionLabel>Capabilities</SectionLabel>
-      <h2>The stack, grouped by what it actually does.</h2>
-      <div className="stack">
+      <div className="stack" style={{ marginTop: "36px" }}>
         {CAPABILITIES.map((cap) => (
           <div key={cap.group} className={`tone-${cap.tone}`}>
             <h3 className="stackTitle">
@@ -622,9 +775,14 @@ function CapabilitiesSection() {
   );
 }
 
-function ContactFooter({ highlightCv }) {
+function ContactFooter({ highlightCv, edition }) {
   const [copyLabel, setCopyLabel] = useState("Copy email");
   const timerRef = useRef(null);
+  const primaryIdx = EDITIONS[edition].primaryCvIndex;
+  const orderedCvs = [
+    CV_DOWNLOADS[primaryIdx],
+    CV_DOWNLOADS[1 - primaryIdx],
+  ];
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
@@ -648,7 +806,6 @@ function ContactFooter({ highlightCv }) {
       textarea.remove();
       btn.focus({ preventScroll: true });
     }
-
     setCopyLabel(copied ? "Copied!" : "Select the email to copy");
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setCopyLabel("Copy email"), 2500);
@@ -679,14 +836,11 @@ function ContactFooter({ highlightCv }) {
           </button>
         </div>
 
-        <div
-          className={`actions${highlightCv ? " cvHighlight" : ""}`}
-          id="cv"
-        >
-          {CV_DOWNLOADS.map((cv) => (
+        <div className={`actions${highlightCv ? " cvHighlight" : ""}`} id="cv">
+          {orderedCvs.map((cv, idx) => (
             <a
               key={cv.label}
-              className="button outline"
+              className={`button ${idx === 0 ? "primary" : "outline"}`}
               href={cv.href}
               download={cv.filename}
             >
@@ -714,8 +868,10 @@ function ContactFooter({ highlightCv }) {
 }
 
 function App() {
+  const [edition, setEdition] = useState(getInitialEdition);
   const [highlightCv, setHighlightCv] = useState(false);
   const highlightTimer = useRef(null);
+  const is3d = edition === "brand";
 
   useEffect(() => {
     if (
@@ -734,7 +890,7 @@ function App() {
     });
     document.querySelectorAll(".section").forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [edition]);
 
   useEffect(() => () => clearTimeout(highlightTimer.current), []);
 
@@ -745,23 +901,35 @@ function App() {
   }
 
   return (
-    <>
+    <div className={`appShell mode-${edition}`}>
       <a className="skip" href="#content">
         Skip to content
       </a>
-      <Header />
+      <Header edition={edition} onChangeEdition={setEdition} />
       <main id="content">
-        <Hero onJumpToCv={handleJumpToCv} />
-        <AboutSection />
-        <BrandChaptersSection />
-        <CampaignReelSection />
-        <WorkSection />
+        <Hero edition={edition} onJumpToCv={handleJumpToCv} />
+        {edition === "digital" ? (
+          <>
+            <AiWorkflowSection is3d={false} />
+            <CareerFlowchartSection />
+            <WorkSection />
+            <CampaignReelSection is3d={false} />
+            <BrandChaptersSection is3d={false} />
+          </>
+        ) : (
+          <>
+            <CareerFlowchartSection />
+            <BrandChaptersSection is3d={true} />
+            <CampaignReelSection is3d={true} />
+            <AiWorkflowSection is3d={true} />
+            <WorkSection />
+          </>
+        )}
         <PullQuote />
         <ExperienceSection />
-        <CapabilitiesSection />
       </main>
-      <ContactFooter highlightCv={highlightCv} />
-    </>
+      <ContactFooter highlightCv={highlightCv} edition={edition} />
+    </div>
   );
 }
 

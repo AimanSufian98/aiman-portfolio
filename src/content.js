@@ -2,30 +2,54 @@ export const EMAIL = "aiman.sufian98@gmail.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/aimansufian";
 
 export const NAV_ITEMS = [
-  "About",
+  "Journey",
+  "Workflow",
   "Brands",
   "Campaigns",
   "Work",
   "Experience",
-  "Stack",
   "Contact",
 ];
 
+export const EDITIONS = {
+  brand: {
+    id: "brand",
+    label: "Brand Marketing",
+    shortLabel: "Brand 3D",
+    eyebrow: "Commercial brand marketing · Multi-brand growth · 3D showcase",
+    roleLead: "Commercially Driven Brand Marketer",
+    roleTail:
+      " — Building Iconic Consumer Brands & Leveraging AI to Maximise Efficiency",
+    tagline:
+      "From Samsung flagships and Nestlé MILO to Power Root’s Oligo, XP Energy and Extra Power Root—I own the brand plan, protect media ROI, and leverage AI to move a lean team faster.",
+    primaryCta: { label: "Explore campaigns", href: "#campaigns" },
+    primaryCvIndex: 1, // Brand Marketing CV first
+  },
+  digital: {
+    id: "digital",
+    label: "Digital & AI Motion",
+    shortLabel: "Digital Motion",
+    eyebrow: "Commercial marketer · Lean-team AI workflows · Motion edition",
+    roleLead: "Commercially Experienced Marketer",
+    roleTail:
+      " — Leveraging AI to Maximise Efficiency, Save Budget & Drive Growth",
+    tagline:
+      "AI never replaces brand judgement or spits out my final work. I use custom agents, workflows and in-house creative pipelines so a lean marketing team ships faster and delivers stronger commercial return.",
+    primaryCta: { label: "See AI workflow", href: "#workflow" },
+    primaryCvIndex: 0, // Digital & AI CV first
+  },
+};
+
 export const HERO = {
-  eyebrow: "Commercial brand marketing · Growth · AI-enabled efficiency",
   firstName: "Aiman",
   lastName: "Bin Sufian",
-  roleLead: "Commercially Driven Brand Marketer",
-  roleTail: " — Leveraging AI to Maximise Efficiency & Drive Growth",
-  tagline:
-    "I own the brand plan, commercial P&L and go-to-market—leveraging AI to maximise team efficiency and accelerate growth.",
   location: "Petaling Jaya, Malaysia",
   timezone: "UTC+8",
   portraitSrc: "./portrait.jpg",
   portraitAlt: "Aiman Bin Sufian smiling in a black tuxedo portrait",
   avatarSrc: "./portrait-avatar.jpg",
   tracks: [
-    { label: "Power Root · Oligo & XP", tone: "vermilion" },
+    { label: "Power Root · Oligo, XP & EPR", tone: "vermilion" },
     { label: "Nestlé · MILO RTD", tone: "emerald" },
     { label: "Samsung · Galaxy & S-Connect", tone: "cobalt" },
   ],
@@ -33,86 +57,216 @@ export const HERO = {
 
 export const KPIS = [
   {
-    icon: "store",
-    value: "+279%",
-    label: "7-Eleven sell-in growth",
-    sub: "Extra Power Root / XP Energy",
-    tone: "vermilion",
-  },
-  {
     icon: "book",
     value: "+99%",
     label: "School channel growth",
-    sub: "Oligo",
+    sub: "Oligo · National sell-in",
     tone: "gold",
+  },
+  {
+    icon: "spark",
+    value: "2.2M+",
+    label: "Absolut Bazaar reach",
+    sub: "22× target · 8 Power Root brands",
+    tone: "emerald",
   },
   {
     icon: "coin",
     value: "RM11K",
     label: "Agency costs saved",
-    sub: "AI visual production · 2026",
-    tone: "emerald",
+    sub: "Self-built AI visual production · 2026",
+    tone: "vermilion",
   },
   {
     icon: "tools",
     value: "8+ Tools",
     label: "Skills, agents & live apps",
-    sub: "Custom tools shipped",
+    sub: "Built for a 10-person lean team",
     tone: "cobalt",
   },
 ];
 
-export const ABOUT = {
-  eyebrow: "About",
+export const CAREER_FLOWCHART = {
+  eyebrow: "Career flowchart",
   heading: "I learned to read a shelf before I learned to build a tool.",
-  byline: "Aiman Bin Sufian",
-  paragraphs: [
-    "At Samsung I owned key-account sell-in by SKU and rolled out enterprise sales platforms. At Nestlé I executed MILO Ready-to-Drink campaigns on shop floors nationwide. Today I lead commercial brand plans, A&P budgets and NPD launches across Power Root’s Oligo, Extra Power Root and XP Energy—using AI workflows and creative production (including Pantas Studio) to cut waste and move faster.",
-    "Commercial numbers always come first. When the data shows where growth lives, I decide what changes—whether that means reallocating media from ATL production into creators and live cultural moments, or leveraging AI and lightweight tools to maximise team efficiency.",
+  intro:
+    "Click any stage in the flow to see how commercial P&L discipline, shop-floor brand building, and lean-team AI efficiency connect across my career.",
+  steps: [
+    {
+      id: "manchester",
+      step: "01",
+      period: "2018 – 2021",
+      org: "University of Manchester",
+      role: "BA (Hons) Accounting & Finance (2:1)",
+      tone: "teal",
+      focus: "Commercial & P&L Foundation",
+      summary:
+        "Built financial rigour in margin cases, pricing logic, and investment payback—the foundation behind every brand budget and agency pitch I run today.",
+      highlights: [
+        "Upper Second-Class Honours (2:1) in Accounting and Finance",
+        "Currently pursuing CIM Level 6 Diploma in Professional & Digital Marketing (Expected Apr 2027)",
+      ],
+    },
+    {
+      id: "samsung",
+      step: "02",
+      period: "Oct 2021 – Sep 2023",
+      org: "Samsung Malaysia",
+      role: "Management Associate → Key Account Manager",
+      tone: "cobalt",
+      focus: "Tech Launches, Platform Rollout & E-Commerce",
+      summary:
+        "Selected as 1 of 15 Management Associates from 500+ applicants across four rotations before owning the Courts Malaysia key account.",
+      highlights: [
+        "Owned Courts Malaysia monthly sell-in targets & SKU forecasting for the Galaxy Z Fold5 retail launch",
+        "Led S-Connect platform requirements, UAT (inventory, limits, BOM codes), sales playbook & training",
+        "Ran 11.11 / 12.12 Lazada & Shopee campaigns, Galaxy Z Fold3/Flip3 Trade-In, and mentored 1st place in Solve for Tomorrow",
+      ],
+    },
+    {
+      id: "nestle",
+      step: "03",
+      period: "Sep 2023 – Aug 2024",
+      org: "Nestlé Malaysia",
+      role: "Brand Marketing Executive — MILO RTD",
+      tone: "emerald",
+      focus: "Iconic FMCG Heritage & Shop-Floor Scale",
+      summary:
+        "Translated Malaysia’s most recognisable beverage brand into nationwide festive execution, launch campaigns, and school-channel capability.",
+      highlights: [
+        "Led Ready-to-Drink Hari Raya 2024 execution across contests, POSM, roadshows & retail activation",
+        "Led selected launch campaigns for MILO Boost Up",
+        "Designed & delivered school-channel entry training for the Business Development team",
+      ],
+    },
+    {
+      id: "power-root",
+      step: "04",
+      period: "Sep 2024 – Present",
+      org: "Power Root Marketing",
+      role: "Senior Brand Executive — Oligo, XP Energy & EPR",
+      tone: "vermilion",
+      focus: "Multi-Brand Ownership + Lean-Team AI Leverage",
+      summary:
+        "Lead brand plans, A&P budgets, NPD launches, mega-activations, and AI-enabled efficiency across a lean 10-person Brand & Content team.",
+      highlights: [
+        "Grew Oligo school channel +99% and anchored 2027 brand plans presented to the Director & CEO",
+        "Led 8-brand Absolut Bazaar MITEC (2.2M+ reach, 22× target) & Oligo Sky Race at Merdeka 118 (9,000+ participants)",
+        "Appointed media agency below first-plan budget & saved RM11K via self-built AI visual production",
+      ],
+    },
+  ],
+};
+
+export const AI_WORKFLOW = {
+  eyebrow: "Lean-team efficiency system",
+  heading: "How I leverage AI in a lean team—without handing it the final output.",
+  intro:
+    "Running three consumer brands on a lean team means every ringgit and every hour counts. I never use AI to blindly generate final brand deliverables—I use it to compress research, first drafts, visual prototyping, and admin so humans spend their energy on strategy, taste, and commercial return.",
+  pillars: [
+    {
+      tone: "vermilion",
+      kicker: "01 · Media & Production Savings",
+      metric: "Below Plan + RM11K Saved",
+      detail:
+        "Ran a 3-agency media pitch appointing the winning partner below first-plan budget, reallocated spend from heavy ATL production into KOLs, and saved RM11K in 2026 by producing AI campaign visuals in-house.",
+    },
+    {
+      tone: "emerald",
+      kicker: "02 · Media Value & Cultural Return",
+      metric: "2.2M+ Reach · National Press",
+      detail:
+        "Absolut Bazaar delivered 2.2M+ reach (22× target) with 1.44M viral views at RM0.013/view; Oligo at Merdeka 118 Sky Race earned coverage in Malay Mail, Harian Metro and Remaja alongside 9,000+ climbers.",
+    },
+    {
+      tone: "cobalt",
+      kicker: "03 · Repeatable Team Workflow",
+      metric: "8 Claude Skills · 10 Staff",
+      detail:
+        "Built 8 reusable Claude skills, a 6-specialist multi-agent OS, an automated Drive-to-A&P quotation tracker, and ran a 3-day externally facilitated AI workshop so the whole team reaches for the tools every month.",
+    },
+  ],
+  stages: [
+    {
+      step: "01",
+      owner: "Human · Brand Marketer",
+      title: "Commercial Brief & Numbers",
+      tone: "gold",
+      detail:
+        "Every project starts with reconciled SKU/channel data, A&P guardrails, target consumer insights (NIQ), and a clear commercial objective—never a blank prompt.",
+      tools: ["Excel Reconciliation", "NIQ Discovery", "Brand P&L"],
+    },
+    {
+      step: "02",
+      owner: "AI · Speed Multiplier",
+      title: "Drafts, Visuals & Automation",
+      tone: "teal",
+      detail:
+        "Custom Claude skills and specialist agents handle structured first drafts, procurement paperwork, quotation-fed A&P tracking, and rapid AI visual / 3D hero concepts.",
+      tools: ["Claude Skills", "Multi-Agent OS", "Kling / Higgsfield / Veo"],
+    },
+    {
+      step: "03",
+      owner: "Human · Creative Taste",
+      title: "Brand Judgement & Local Nuance",
+      tone: "vermilion",
+      detail:
+        "I review, edit, and direct every output for Malaysian cultural nuance, halal/regulatory accuracy, brand equity, and agency handoff—eliminating the generic ‘AI look’.",
+      tools: ["Human Sign-Off", "Agency Handoff", "Halal & Brand QA"],
+    },
+    {
+      step: "04",
+      owner: "Result · Commercial ROI",
+      title: "Faster Launches & Measurable Return",
+      tone: "emerald",
+      detail:
+        "The team launches campaigns faster with lower production waste—freeing A&P budget for high-return sampling, esports, fitness communities, and earned media.",
+      tools: ["RM11K Saved", "Media ROI", "Repeatable Next Month"],
+    },
   ],
 };
 
 export const BRAND_CHAPTERS = [
   {
     id: "power-root",
-    tabLabel: "Power Root · Oligo & XP",
+    tabLabel: "Power Root · Oligo, XP & EPR",
     period: "Sep 2024 – Present",
     tone: "vermilion",
-    kicker: "Dual-brand portfolio · Commercial growth & AI efficiency",
+    kicker: "Multi-brand portfolio · Commercial growth & activations",
     headline:
-      "Growing a household malt icon and launching a high-velocity energy brand under one roof.",
+      "Growing Oligo, launching XP Energy, stewarding EPR, and uniting 8 brands at Absolut Bazaar.",
     summary:
-      "Owning both Oligo and XP Energy means shifting gears every day—from school-channel nutrition, Merdeka 118 tower-run branding and halal NPD milestones on Oligo to 7-Eleven launch execution, gaming & fitness activations, AI 3D commercials and live Instagram prize draws on XP Energy.",
+      "Owning Power Root’s nutrition and energy portfolio means balancing household brand building on Oligo, youth culture & in-game gaming integration on XP Energy / EPR, and flagship multi-brand experiential scale at MITEC.",
     dualSplit: [
       {
         brand: "Oligo",
-        role: "Household & School Nutrition · NPD & Insight",
+        role: "Household & School Nutrition · NPD & Landmark OOH",
         tone: "gold",
         metric: "+99% school channel growth",
         highlights: [
-          "Launched Oligo 350g (Aug 2026) backed by a national sales-force distribution contest.",
-          "Took Oligo Hazelnut end-to-end through artwork, EAN barcodes and halal submission across R&D, packaging, regulatory, trade and finance.",
-          "Activated Oligo at The Sky Race (Merdeka 118) with sampling trucks and Floor 98 contextual stairwell takeovers.",
-          "Built Oligo’s target consumer profile from NIQ household data, prototyped the AI brand-experience website for agency launch, and structured a multi-year IP partnership budget case.",
+          "Activated Oligo as the exclusive malt beverage at The Sky Race (Merdeka 118, 9,000+ participants) earning Malay Mail, Harian Metro & Remaja press.",
+          "Led Power Root packaged brand sales at Absolut Bazaar MITEC alongside Dato’ Azizulhasni Awang.",
+          "Launched Oligo 350g (Aug 2026) with a sales-force contest and took Oligo Hazelnut end-to-end through artwork, EAN barcodes and halal submission.",
+          "Delivered 2.8M combined views on Oligo Always-On social and prototyped an AI Oligo website handed to the agency for launch.",
         ],
       },
       {
         brand: "XP Energy & EPR",
-        role: "Youth Convenience · Retail, Culture & Live Tech",
+        role: "Youth Energy · In-Game Esports, Fitness & Retail",
         tone: "vermilion",
-        metric: "+279% EPR / XP at 7-Eleven",
+        metric: "HOK In-Game + 12K Redline Traffic",
         highlights: [
-          "Launched XP Energy (Apr 2026) through 7-Eleven with community sampling across Run Clubs, Redline Fitness Games, Cos-Mic and Honor of Kings watch parties.",
-          "Produced agency-grade AI 3D commercial keyframes and short-form video visuals for Loco Lychee & Yolo Yuzu, cutting external agency production costs.",
-          "Built the live prize-draw web app (Forms → Sheets → Apps Script → Instagram Live display) with duplicate checks, audit log and offline fallback.",
-          "Delivered an 8-week nationwide Shell promo, 7-Eleven & Mydin contests, a 4-day 9-brand MITEC activation and Sappe partnerships.",
+          "Brought XP Energy cans live INSIDE Honor of Kings (‘Redeem XP Cans In-Game’) plus MY Road to EWC esports watch parties & limited-edition EPR × HOK packs.",
+          "Ran the 5m × 5m XP Energy Hub & ‘Last Man Hanging’ Dead Hang Challenge at Redline Fitness Games (12K traffic, 6,000 active participants).",
+          "Launched XP Energy (Apr 2026) with community sampling (Run Clubs, Cos-Mic), KOLs, 8-week Shell nationwide promo, and live Instagram prize-draw app.",
+          "Directed in-house AI 3D commercial concepts for Loco Lychee & Yolo Yuzu, cutting agency visual production spend by RM11K.",
         ],
       },
     ],
     footerStrip: [
-      "Reconciled 6 Excel exports to anchor 2027 CEO & Director brand plans",
-      "Ran 3-agency media pitch & appointed agency below first-plan budget",
-      "Saved RM11K in 2026 via AI visuals + 3-day AI workshop for 10 staff",
+      "Absolut Bazaar MITEC: 8 Power Root brands live · 2.2M+ reach (22× target) · 1.44M viral views",
+      "3-agency media pitch appointed below first-plan budget",
+      "2027 brand plans presented directly to Director & CEO",
     ],
   },
   {
@@ -120,11 +274,11 @@ export const BRAND_CHAPTERS = [
     tabLabel: "Nestlé · MILO RTD",
     period: "Sep 2023 – Aug 2024",
     tone: "emerald",
-    kicker: "Iconic FMCG brand activation",
+    kicker: "Iconic FMCG heritage & national retail execution",
     headline:
       "Turning Malaysia’s most recognisable beverage heritage into nationwide shop-floor momentum.",
     summary:
-      "Inside Nestlé’s Ready-to-Drink team, I led consumer activation across peak festive seasons, new launch campaigns for MILO Boost Up, and commercial training to unlock school-channel expansion.",
+      "Inside Nestlé’s Ready-to-Drink team, I led consumer activation across peak festive seasons, launch campaigns for MILO Boost Up, and commercial training to unlock school-channel expansion.",
     cards: [
       {
         tag: "Product Launch",
@@ -148,7 +302,7 @@ export const BRAND_CHAPTERS = [
     footerStrip: [
       "Integrated ATL, BTL, POSM & roadshow orchestration",
       "Consumer contest mechanics & retail trade execution",
-      "Direct school-channel foundation that later fuelled +99% growth at Power Root",
+      "School-channel commercial playbook later scaled to +99% growth at Power Root",
     ],
   },
   {
@@ -158,9 +312,9 @@ export const BRAND_CHAPTERS = [
     tone: "cobalt",
     kicker: "Enterprise tech · Flagship launches · E-commerce",
     headline:
-      "Where flagship hardware launches met platform requirements, UAT and marketplace scale.",
+      "Where flagship Galaxy launches met platform requirements, UAT and marketplace scale.",
     summary:
-      "Selected as 1 of 15 Management Associates from 500+ applicants across four rotations (PMO, Product Marketing, Brand Governance, E-Commerce), before owning the Courts Malaysia key account as Key Account Manager.",
+      "Selected as 1 of 15 Management Associates from 500+ applicants across four rotations (PMO, Product Marketing, Brand Governance, E-Commerce), before owning the Courts Malaysia key account.",
     cards: [
       {
         tag: "Key Account · Flagship",
@@ -197,193 +351,206 @@ export const BRAND_CHAPTERS = [
 
 export const CAMPAIGN_REEL = [
   {
-    id: "xp-3d",
-    heroWide: true,
-    tone: "vermilion",
-    tag: "AI Commercial Direction · RM11K Saved",
-    title: "XP Energy Dual-SKU 3D Hero Commercial",
+    id: "absolut-bazaar",
+    tone: "emerald",
+    tag: "Absolut Bazaar MITEC · 2.2M+ Reach (22× Target)",
+    title: "Power Root 8-Brand Flagship Bazaar & Dato’ Azizulhasni",
     caption:
-      "Directed and produced commercial-grade 3D splash hero keyframes for Loco Lychee & Yolo Yuzu in-house using an AI creative pipeline—delivering launch-ready visuals at a fraction of traditional CGI agency budgets.",
-    src: "./work/xp-3d-commercial.jpg",
-    alt: "XP Energy Loco Lychee and Yolo Yuzu cans bursting with fruit splashes in a 3D commercial hero keyframe",
+      "Led 4-day, 8-brand Power Root execution at MITEC—generating 2.2M+ digital reach (22× target), 1.44M viral views at RM0.013/view, and Oligo leading packaged brand sales alongside brand ambassador Dato’ Azizulhasni Awang.",
+    src: "./work/bazaar-oligo-azizul.jpg",
+    alt: "Aiman Bin Sufian with Dato Azizulhasni Awang holding Oligo cans inside the Power Root Absolut Bazaar booth",
+    topFocus: true,
   },
   {
     id: "oligo-merdeka",
-    heroWide: true,
-    tone: "emerald",
-    tag: "Experiential Brand Marketing · Oligo",
+    tone: "gold",
+    tag: "Landmark Experiential · 9,000+ Climbers",
     title: "Oligo × The Sky Race at Merdeka 118",
     caption:
-      "Positioned the Oligo sampling truck right at the foot of Merdeka 118—turning Malaysia’s signature skyscraper climb into high-visibility brand sampling and post-race recovery.",
+      "Secured exclusive malt beverage rights inside Merdeka 118—anchoring the event with the Oligo sampling truck, Summit photo spot at Level 118, and #SkyRaceOligo social sharing.",
     src: "./work/oligo-merdeka118.jpg",
     alt: "Green Oligo branded sampling truck parked outside Merdeka 118 skyscraper for The Sky Race",
   },
   {
-    id: "oligo-stairs",
-    tone: "gold",
-    tag: "Contextual OOH Copy · Floor 98",
-    title: "“Satu Anak Tangga, Satu Langkah Lagi”",
+    id: "skyrace-media",
+    tone: "teal",
+    tag: "Earned National Media Exposure · PR Return",
+    title: "Malay Mail, Harian Metro & Remaja Coverage",
     caption:
-      "Contextual stairwell takeover at Floor 98 of Merdeka 118—meeting exhausted climbers with local Bahasa Malaysia encouragement and chilled Oligo at the summit.",
-    src: "./work/oligo-stairs.jpg",
-    alt: "Oligo motivational stair risers reading Satu Anak Tangga Satu Langkah Lagi on Floor 98 of Merdeka 118",
+      "Extended event investment into national earned media across Malay Mail, Harian Metro and Remaja alongside MOTAC/MyCEB sports tourism support and world tower-running champion Soh Wai Ching.",
+    src: "./work/skyrace-media.jpg",
+    alt: "Earned national press collage featuring Malay Mail, Remaja, and Harian Metro coverage of Oligo at The Sky Race Merdeka 118",
   },
   {
-    id: "xp-esports",
+    id: "xp-hok",
     tone: "vermilion",
-    tag: "Youth Culture · Esports Activation",
-    title: "XP Energy × Honor of Kings Watch Party",
+    tag: "In-Game Brand Integration · Honor of Kings",
+    title: "XP Energy Live Inside Honor of Kings + Esports",
     caption:
-      "Embedded XP Energy into Malaysia’s esports community (‘MY Road to EWC’) with branded chillers, sampling touchpoints and Lepak · Main · Menang prize mechanics.",
+      "Embedded XP Energy cans directly inside Honor of Kings (‘Redeem XP Cans In-Game’) and activated Malaysia’s esports community at MY Road to EWC watch parties with branded chillers and prize mechanics.",
     src: "./work/xp-esports-booth.jpg",
-    alt: "XP Energy sampling chillers and Lepak Main Menang backdrop at the Honor of Kings esports watch party",
+    alt: "XP Energy chillers and Lepak Main Menang backdrop at the Honor of Kings esports activation",
   },
   {
     id: "xp-redline",
     tone: "cobalt",
-    tag: "On-Ground Execution · Fitness Community",
+    tag: "12K Traffic · 6,000 Active Participants",
     title: "Redline Fitness Games — Dead Hang Live",
     caption:
-      "Hands-on brand execution on the arena floor—running the ‘Last Man Hanging’ endurance challenge with live timing, crowd energy and instant prize handoffs.",
+      "Operated the 5m × 5m XP Energy Hub and ‘Last Man Hanging’ Dead Hang Challenge on the arena floor—turning trial purchases into live leaderboard competition and JBL Endurance Zone prizes.",
     src: "./work/xp-redline-live.jpg",
-    alt: "Aiman Bin Sufian holding stopwatch and JBL prize beside a challenger at Redline Fitness Games",
+    alt: "Aiman Bin Sufian holding stopwatch and JBL prize beside a Dead Hang winner at Redline Fitness Games",
     topFocus: true,
+  },
+  {
+    id: "xp-ai-3d",
+    tone: "vermilion",
+    tag: "Self-Built AI Visual Concept · RM11K Saved",
+    title: "In-House AI 3D Commercial Visuals (XP Energy)",
+    caption:
+      "Produced commercial-grade 3D splash hero concepts for Loco Lychee & Yolo Yuzu myself using an in-house AI workflow—cutting external visual production spend by RM11K while accelerating campaign testing.",
+    src: "./work/xp-3d-commercial.jpg",
+    alt: "In-house AI generated 3D splash commercial keyframe featuring XP Energy Loco Lychee and Yolo Yuzu cans",
   },
 ];
 
 export const WORK_FILTERS = [
   { id: "all", label: "All work (6)" },
-  { id: "power-root", label: "Oligo & XP Energy" },
-  { id: "ai-systems", label: "AI & Systems" },
+  { id: "brand", label: "Brand & Media ROI" },
+  { id: "ai-systems", label: "AI & Lean Efficiency" },
   { id: "tech", label: "Samsung & Tech" },
 ];
 
 export const CASES = [
   {
     title: "Multi-Agent Marketing OS & Custom Claude Skills",
-    subtitle: "A brief can change hands. Approval stays with the brand team.",
+    subtitle:
+      "AI accelerates first drafts for a lean team. Brand judgement stays human.",
     company: "Power Root",
     date: "2025–Present",
     tone: "teal",
-    categories: ["power-root", "ai-systems"],
-    pills: ["8 Claude skills", "10 team members", "6 specialist roles"],
+    categories: ["ai-systems"],
+    pills: ["8 Claude skills", "10-person lean team", "Human sign-off"],
     problem:
-      "A sales deck and a procurement request need different inputs, even when they start with the same team. In a general-purpose chat, the person writing the prompt also has to manage every handoff.",
+      "A lean 10-person marketing team juggling sales decks, creative briefs, and procurement paperwork loses hours to repetitive formatting. In an open AI chat, every prompt starts from scratch and risks off-brand output.",
     built:
-      "I built eight reusable Claude skills for decks, sales reports, procurement and creative prompts. An orchestrator passes the work to specialists in design, copy, briefs, finance paperwork, research or timelines. Each handoff defines what the next specialist needs rather than leaving routing to an open prompt. Keeping human sign-off at the final step traded raw speed for brand and budget accuracy.",
+      "I built eight reusable Claude skills for decks, sales reporting, procurement and creative prompts, coordinated by a multi-agent orchestrator covering design, copy, briefs, finance paperwork, research and timelines. Rather than letting AI spit out final outputs, each handoff structures the draft so the brand owner can review and refine faster. Keeping human approval mandatory traded full automation for brand accuracy and budget discipline.",
     impact: [
-      "Put eight reusable skills into use across a ten-person marketing team.",
-      "Gave recurring marketing requests a defined route from brief to review.",
-      "Kept final sign-off with the person responsible for the work.",
+      "Deployed eight reusable Claude skills across a ten-person Brand & Content team.",
+      "Standardised recurring marketing workflows from commercial brief to human review.",
+      "Maximised lean-team throughput while keeping brand taste and sign-off 100% human.",
     ],
-    tags: ["Claude Skills", "Agent orchestration", "Human approval"],
-    nodes: ["Team brief", "Orchestrator", "Specialist skills", "Human review"],
-    caption: "The orchestrator assigns the task. The brand team signs it off.",
+    tags: ["Claude Skills", "Agent orchestration", "Lean-team efficiency", "Human approval"],
+    nodes: ["Commercial brief", "Orchestrator", "Specialist drafts", "Human sign-off"],
+    caption: "AI clears the busywork. The brand marketer owns the final call.",
   },
   {
-    title: "XP Energy Launch & Live Prize-Draw App",
-    subtitle: "A retail launch with a draw that could keep going offline.",
+    title: "XP Energy Launch, HOK In-Game & Live Prize-Draw App",
+    subtitle:
+      "Retail launch + gaming integration + a live draw that kept running offline.",
     company: "Power Root",
     date: "2026",
     tone: "vermilion",
-    categories: ["power-root", "ai-systems"],
-    pills: ["April 2026 launch", "7-Eleven + KOLs", "Offline draw fallback"],
+    categories: ["brand", "ai-systems"],
+    pills: ["HOK in-game live", "12K Redline traffic", "Offline draw fallback"],
     problem:
-      "XP Energy needed a route into stores and a clear reason for shoppers to try it. For live contests, viewers also needed to see the winner chosen transparently while the team kept a record it could check afterwards.",
+      "Launching XP Energy meant earning credibility with youth communities across gaming, fitness and convenience stores without burning ATL budget. Live consumer draws also required transparent winner selection with an auditable record.",
     built:
-      "I launched XP Energy through 7-Eleven in April 2026 with community sampling and creator support. Separately, for live contests, I built a prize-draw app on Google Forms, Sheets and Apps Script with duplicate-winner removal, an audit log and a full-screen Instagram Live display. Choosing Sheets and Apps Script over a custom backend traded polish for a workflow the team could inspect directly. After a hosting failure, I added an offline fallback so live draws could continue without interruption.",
+      "I launched XP Energy (Apr 2026) through 7-Eleven, community sampling (Run Clubs, Cos-Mic), Honor of Kings in-game XP can redemption, and the Redline Fitness Games Dead Hang Challenge (12K event traffic). Separately, for live contests, I built a prize-draw app on Google Forms, Sheets and Apps Script with duplicate-winner removal, an audit log and an Instagram Live display. Choosing Sheets over a custom backend traded polish for inspectability, and I added an offline fallback after an external hosting outage.",
     impact: [
-      "Launched XP Energy at 7-Eleven in April 2026 with community sampling and KOL support.",
-      "Made every live prize draw verifiable through duplicate-winner checks and an audit log.",
-      "Gave the live broadcast team an offline fallback when external hosting failed.",
+      "Integrated XP Energy directly inside Honor of Kings and activated 12K-traffic fitness & esports communities.",
+      "Made every live broadcast prize draw verifiable via duplicate checks and an audit log.",
+      "Kept Instagram Live draws running cleanly via an offline fallback when hosting failed.",
     ],
-    tags: ["Google Forms", "Google Sheets", "Apps Script", "Retail activation"],
-    nodes: ["Form entries", "Winner checks", "Logged draw", "Live display"],
-    caption: "Viewers see the winner. The team keeps the record.",
+    tags: ["Honor of Kings", "Redline Fitness", "Apps Script", "Retail activation"],
+    nodes: ["Community & retail", "Form entries", "Audit-logged draw", "Live display"],
+    caption: "Youth culture drives trial; clean tooling protects live execution.",
   },
   {
-    title: "AI Visual Pipeline, Oligo Web Prototype & Team Enablement",
-    subtitle: "Give the brand team the tools to make its own first draft.",
+    title: "Self-Built AI Visual Pipeline, Oligo Web Prototype & Enablement",
+    subtitle:
+      "Cut agency production waste while equipping the whole team for next month.",
     company: "Power Root",
     date: "2025–2026",
     tone: "gold",
-    categories: ["power-root", "ai-systems"],
-    pills: ["RM11K saved", "3-day workshop", "10 staff trained"],
+    categories: ["brand", "ai-systems"],
+    pills: ["RM11K saved", "3-day workshop", "10 staff enabled"],
     problem:
-      "On-ground and social campaigns needed steady visual output, and agency production drew heavily on the brand budget. Introducing AI meant giving the team structured training and giving external agencies a clear handoff.",
+      "Always-on social and on-ground campaigns required constant visual assets, draining brand A&P budgets on agency production. Adopting AI meant proving quality myself first, then training the team and setting clean agency handoffs.",
     built:
-      "I introduced AI image and video generation for on-ground and social visuals, set the training guidelines and brought in an external trainer for a three-day workshop. I prototyped the Oligo brand-experience website with AI tools and handed it to the agency to adapt for launch. Shipping an AI prototype traded final production polish for speed, giving the agency a working brief instead of static slides. For budget control, I automated the A&P tracker so it updates from quotations uploaded to Google Drive.",
+      "I built an in-house AI image and video workflow myself—producing campaign visuals and 3D hero concepts—set the training guidelines, and brought in an external trainer for a three-day workshop for ten Brand & Content colleagues. I also prototyped the Oligo brand-experience website with AI tools and handed it to our agency for production launch, trading final polish for speed so the agency started from a working brief. For A&P control, I automated the budget tracker to update from quotations uploaded to Google Drive.",
     impact: [
-      "Saved RM11K in agency costs through AI visual production in 2026.",
-      "Organised three days of externally facilitated training for ten Brand & Content staff.",
-      "Handed the agency a working Oligo website prototype and automated quotation-fed A&P tracking.",
+      "Saved RM11K in agency production costs in 2026 through self-built AI visuals.",
+      "Upskilled ten Brand & Content colleagues via a structured three-day workshop.",
+      "Delivered a working Oligo website prototype to the agency and automated quotation-fed A&P tracking.",
     ],
-    tags: ["Creative AI", "Prototyping", "Google Drive", "A&P tracking"],
-    nodes: ["Brand brief", "AI prototype", "Agency handoff", "Launch adaptation"],
-    caption: "The Oligo prototype gave the agency a working version of the brief.",
+    tags: ["Self-built AI visuals", "Oligo prototype", "Google Drive A&P", "Team training"],
+    nodes: ["Brand brief", "Self-built AI draft", "Human direction", "Agency / launch"],
+    caption: "The best tool is the one the team actually reaches for next month.",
   },
   {
-    title: "Commercial Sell-In Engine & 2027 Brand Strategy",
-    subtitle: "Six sales exports became a decision about where to invest.",
+    title: "Commercial Growth, Media Pitch & Absolut Bazaar Post-Mortem",
+    subtitle:
+      "Reconciled sales data, below-plan media buying, and 2.2M+ event reach.",
     company: "Power Root",
     date: "2024–Present",
-    tone: "gold",
-    categories: ["power-root"],
-    pills: ["6 Excel exports", "+99% Oligo schools", "+279% EPR / XP 7-Eleven"],
+    tone: "emerald",
+    categories: ["brand"],
+    pills: ["+99% Oligo schools", "2.2M+ Bazaar reach", "Media pitch < plan"],
     problem:
-      "Six Excel exports described national sales at different levels of detail. Before committing 2027 brand budgets, the team needed to understand which products and channels accounted for real growth.",
+      "Six fragmented Excel exports obscured where real brand growth lived, while large-format sponsorships and traditional media plans risked overspending without clear return on reach or sell-in.",
     built:
-      "I reconciled six Excel exports from SKU to channel level to build the monthly national sell-in review. Oligo’s school channel and Extra Power Root / XP Energy at 7-Eleven anchored the 2027 brand plans I presented to the Director and CEO. I built pricing and P&L margin cases for new products and ran a three-agency media pitch to pressure-test the spend. Keeping the reconciliation in transparent Excel workbooks traded automation glamour for numbers leadership and finance could audit cell by cell.",
+      "I reconciled six Excel exports from SKU to channel level to run monthly national sell-in reviews—surfacing +99% growth in Oligo’s school channel to anchor 2027 plans presented to the Director and CEO. I ran a three-agency media pitch and appointed the winning partner below our first-plan budget, while shifting spend from ATL production into creators. For Absolut Bazaar MITEC (8 brands live, 2.2M+ reach, 22× target), I authored the commercial post-mortem that reset the investment case for future large-format events—keeping models in transparent Excel so leadership could audit every cell.",
     impact: [
-      "Identified +99% growth in Oligo’s school channel.",
-      "Surfaced +279% sell-in growth for Extra Power Root / XP Energy combined at 7-Eleven.",
-      "Anchored the 2027 plans presented to the Director and CEO and appointed the media agency below the first-plan budget.",
+      "Identified +99% Oligo school-channel growth to anchor CEO & Director 2027 brand plans.",
+      "Appointed the media agency below first-plan budget and delivered 2.2M+ reach (22× target) at Absolut Bazaar.",
+      "Built NPD pricing/margin cases (Oligo 350g, Oligo Hazelnut) and reset large-event ROI discipline.",
     ],
-    tags: ["Excel", "Channel analysis", "NPD pricing", "Brand P&L"],
-    nodes: ["Six exports", "SKU reconciliation", "Channel review", "2027 plan"],
-    caption: "Each growth figure in the plan starts with reconciled SKU totals.",
+    tags: ["Media ROI", "3-agency pitch", "Absolut Bazaar", "Brand P&L"],
+    nodes: ["Six exports", "Channel insight", "Media & event ROI", "2027 CEO plan"],
+    caption: "Every media ringgit and event investment answers back to reconciled numbers.",
   },
   {
     title: "Samsung S-Connect Platform Rollout & E-Commerce",
-    subtitle: "Test the platform against the way the sales team works.",
+    subtitle: "Test enterprise sales tech against the way commercial teams actually sell.",
     company: "Samsung Malaysia",
     date: "2021–2023",
     tone: "cobalt",
     categories: ["tech"],
-    pills: ["3 sales flows", "2 marketplaces", "2 peak sale events"],
+    pills: ["3 sales flows", "Lazada & Shopee", "Tableau & Qlik UAT"],
     problem:
-      "S-Connect had to reflect sell-in, sell-through and sell-out in a way the sales team could rely on. Incorrect product limits or bundle codes could give a salesperson the wrong view of an order.",
+      "S-Connect had to reflect sell-in, sell-through and sell-out reliably for field sales. Incorrect product limits or bundle BOM codes could distort orders right during flagship launches.",
     built:
-      "I documented business requirements with IT across sell-in, sell-through and sell-out workflows and ran UAT on inventory visibility, product limits, imagery and bill-of-materials code mapping. I wrote the user playbook and trained the sales team on the platform. Prioritising real order edge cases during UAT slowed sign-off slightly, which prevented confusion once field sales went live. Alongside the rollout, I ran 11.11 and 12.12 campaigns on Lazada and Shopee and defined and validated distributor reporting requirements in Tableau and Qlik Sense.",
+      "I documented business requirements with IT across sell-in, sell-through and sell-out workflows, ran UAT on inventory visibility, product limits, imagery and bill-of-materials code mapping, and wrote the user playbook to train the sales team. Prioritising real order edge cases slowed UAT sign-off slightly to prevent field confusion at launch. Alongside the rollout, I executed 11.11 and 12.12 campaigns on Lazada and Shopee and defined and validated distributor reporting requirements in Tableau and Qlik Sense.",
     impact: [
-      "Translated sales workflows into testable IT requirements and UAT coverage.",
-      "Equipped the sales team with a user playbook and platform training.",
-      "Ran 11.11 / 12.12 campaigns on Lazada and Shopee and validated Tableau and Qlik Sense distributor reporting outputs.",
+      "Translated commercial sales workflows into testable IT requirements and UAT coverage.",
+      "Equipped field sales with a practical user playbook and hands-on training.",
+      "Executed 11.11 / 12.12 Lazada & Shopee campaigns and validated Tableau and Qlik Sense distributor outputs.",
     ],
     tags: ["Requirements", "UAT", "Tableau & Qlik Sense", "E-commerce"],
     nodes: ["Sales workflows", "IT requirements", "Acceptance tests", "Sales training"],
-    caption: "Inventory and bundle cases shaped the tests before the playbook reached sales.",
+    caption: "Commercial field reality shaped the UAT checklist before launch.",
   },
   {
     title: "Live Event Ops & 400-Guest Wayfinding App",
-    subtitle: "One guest list, two interfaces and a real front desk.",
+    subtitle: "One spreadsheet, two calm interfaces, zero front-desk bottlenecks.",
     company: "Independent",
     date: "2026",
-    tone: "emerald",
+    tone: "teal",
     categories: ["ai-systems"],
-    pills: ["400-guest event", "2 interfaces", "1 spreadsheet upload"],
+    pills: ["400-guest event", "2 live interfaces", "Spreadsheet import"],
     problem:
-      "At a 400-guest event, the wedding planner needed fast desk check-in while guests needed clear directions. Putting both jobs on the same screen would slow down front-desk lookups during peak arrivals.",
+      "At a 400-guest reception, the wedding planner needed instant desk check-in while guests needed QR seating directions. Cramming both tasks onto one screen would bottleneck arrivals.",
     built:
-      "I built a desk tool for live check-in and a guest view for QR wayfinding. Spreadsheet upload brought in the guest list the planner already maintained, avoiding a manual data migration. Splitting the app into two dedicated interfaces added layout work up front, which kept check-in uncluttered when I ran it alongside the planner on the day. In separate product-sampling work, I also built a testing tracker, survey and live dashboards.",
+      "I built a desk check-in interface and a separate mobile QR wayfinding view fed directly from the planner’s existing spreadsheet. Splitting into two interfaces added upfront design work so front-desk lookup stayed uncluttered when I operated it live alongside the planner. In separate product-sampling work, I also built a testing tracker, survey and live feedback dashboards.",
     impact: [
       "Supported live operations for a 400-guest event alongside the wedding planner.",
-      "Put fast check-in at the desk and QR directions on guests’ phones from one uploaded spreadsheet.",
-      "Built a separate product-sample testing tracker, survey and live dashboards for feedback visibility.",
+      "Paired fast desk check-in with instant guest QR directions from one uploaded sheet.",
+      "Delivered a separate product-sample testing tracker, survey and live dashboards.",
     ],
     tags: ["Live operations", "QR wayfinding", "Spreadsheet import", "Dashboards"],
     nodes: ["Guest list", "Sheet upload", "Desk / guest views", "Check-in / directions"],
-    caption: "One imported list serves the desk and the guest-facing directions.",
+    caption: "Practical operational design—built for real people under live pressure.",
   },
 ];
 
@@ -400,9 +567,9 @@ export const EXPERIENCE = [
     dates: "Sep 2024 – Present",
     tone: "vermilion",
     bullets: [
-      "Lead brand plans, A&P budgets and go-to-market for Oligo, Extra Power Root and XP Energy—anchoring 2027 plans presented to the Director and CEO.",
-      "Launched Oligo 350g (Aug 2026) and XP Energy (Apr 2026), took Oligo Hazelnut through artwork, EAN barcodes & halal submission, and delivered an 8-week nationwide Shell promotion.",
-      "Lead AI adoption across Brand & Content, saving RM11K in agency costs in 2026 while building 8 custom Claude skills, an Oligo AI web prototype and a 3-day workshop for 10 staff.",
+      "Lead brand plans, A&P budgets and go-to-market for Oligo (+99% school channel), Extra Power Root and XP Energy—anchoring 2027 plans presented to the Director and CEO.",
+      "Led 8-brand Absolut Bazaar MITEC (2.2M+ reach, 22× target), Oligo at Merdeka 118 Sky Race (9,000+ participants, national press), Honor of Kings in-game XP integration, Redline Fitness Games (12K traffic), and a 3-agency media pitch won below budget.",
+      "Leveraged AI across a lean 10-person Brand & Content team—saving RM11K via self-built AI visuals, shipping 8 Claude skills, prototyping the Oligo website, and organising a 3-day AI workshop.",
     ],
   },
   {
@@ -444,15 +611,41 @@ export const EDUCATION = [
 
 export const CAPABILITIES = [
   {
-    group: "AI & Agentic Workflows",
+    group: "Brand Strategy, Media ROI & Commercial P&L",
+    tone: "vermilion",
+    tools: [
+      "Annual brand plans",
+      "A&P budgets",
+      "Media agency pitching",
+      "NPD pricing & margin cases",
+      "Experiential & trade activation",
+      "Go-to-market",
+    ],
+  },
+  {
+    group: "AI-Enabled Lean Efficiency & Workflows",
     tone: "teal",
     tools: [
       "Claude Skills",
       "Claude Projects",
-      "Agent orchestration",
-      "Human approval",
+      "Multi-agent orchestration",
+      "Human-in-the-loop QA",
       "ChatGPT",
       "Gemini",
+    ],
+  },
+  {
+    group: "Creative AI, Video & Paid Media",
+    tone: "emerald",
+    tools: [
+      "Self-built AI visuals (RM11K saved)",
+      "Pantas Studio",
+      "Higgsfield",
+      "Kling",
+      "Google Flow / Veo",
+      "Nano Banana",
+      "Meta Ads",
+      "TikTok Ads",
     ],
   },
   {
@@ -467,18 +660,6 @@ export const CAPABILITIES = [
     ],
   },
   {
-    group: "Brand Strategy & Commercial P&L",
-    tone: "vermilion",
-    tools: [
-      "Annual brand plans",
-      "A&P budgets",
-      "NPD pricing",
-      "Margin cases",
-      "Go-to-market",
-      "Trade activation",
-    ],
-  },
-  {
     group: "Data, Insights & E-Commerce",
     tone: "gold",
     tools: [
@@ -489,19 +670,6 @@ export const CAPABILITIES = [
       "Qlik Sense (dashboard requirements & validation)",
       "Lazada",
       "Shopee",
-    ],
-  },
-  {
-    group: "Creative AI & Media",
-    tone: "emerald",
-    tools: [
-      "Pantas Studio (Commercial AI Video)",
-      "Higgsfield",
-      "Kling",
-      "Google Flow / Veo",
-      "Nano Banana",
-      "Meta Ads",
-      "TikTok Ads",
     ],
   },
 ];
@@ -523,7 +691,7 @@ export const CONTACT = {
   eyebrow: "Contact",
   heading: "Let’s talk.",
   status:
-    "Open to Brand Manager, Commercial Growth & Digital Marketing roles · Petaling Jaya / KL (UTC+8)",
+    "Open to Brand Manager, Commercial Growth & AI-Enabled Marketing roles · Petaling Jaya / KL (UTC+8)",
   email: EMAIL,
   linkedinUrl: LINKEDIN_URL,
 };
