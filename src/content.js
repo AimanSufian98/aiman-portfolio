@@ -46,7 +46,7 @@ export const HERO = {
   location: "Petaling Jaya, Malaysia",
   timezone: "UTC+8",
   portraitSrc: "./portrait.jpg",
-  portraitAlt: "Aiman Bin Sufian smiling in a black tuxedo portrait",
+  portraitAlt: "Aiman Bin Sufian smiling in a grey suit portrait",
   avatarSrc: "./portrait-avatar.jpg",
   tracks: [
     { label: "Power Root · Oligo, XP & EPR", tone: "vermilion" },
